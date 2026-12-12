@@ -14,7 +14,14 @@ export function storageConfig() {
 }
 
 export function mediaStorage(config: NonNullable<ReturnType<typeof storageConfig>>) {
-  const client = new S3Client({ region: config.region, endpoint: config.endpoint, forcePathStyle: true, credentials: { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey } });
+  const client = new S3Client({
+    region: config.region,
+    endpoint: config.endpoint,
+    forcePathStyle: true,
+    requestChecksumCalculation: "WHEN_REQUIRED",
+    responseChecksumValidation: "WHEN_REQUIRED",
+    credentials: { accessKeyId: config.accessKeyId, secretAccessKey: config.secretAccessKey },
+  });
   return {
     async put(data: Uint8Array, mimeType: string, extension: string) {
       const key = `blog-covers/${randomUUID()}.${extension}`;
