@@ -50,12 +50,24 @@ export async function POST(request: Request) {
   const storage = mediaStorage(config);
   let uploaded: { key: string; url: string };
   try { uploaded = await storage.put(bytes, validated.mimeType, validated.extension); }
-  catch { console.error("Media upload failed"); return Response.json({ error: "Could not upload image." }, { status: 503 }); }
+  catch (error) {
+    const detail = error && typeof error === "object" ? {
+      name: "name" in error ? String(error.name) : "UnknownError",
+      status: "$metadata" in error && error.$metadata && typeof error.$metadata === "object" && "httpStatusCode" in error.$metadata ? error.$metadata.httpStatusCode : undefined,
+    } : { name: "UnknownError", status: undefined };
+    console.error("Media object upload failed", detail);
+    const message = detail.status === 401 || detail.status === 403
+      ? "Media storage rejected the configured credentials."
+      : detail.status === 404
+        ? "The configured media bucket was not found."
+        : "Could not upload image to media storage.";
+    return Response.json({ error: message }, { status: 503 });
+  }
   try {
     const media = await prisma.media.create({ data: { storageKey: uploaded.key, url: uploaded.url, mimeType: validated.mimeType, fileName: file.name, altText: altText || null, sizeBytes: bytes.length }, select: { id: true, url: true, fileName: true, altText: true } });
     return Response.json({ media }, { status: 201 });
-  } catch {
-    console.error("Media metadata persistence failed");
+  } catch (error) {
+    console.error("Media metadata persistence failed", { code: error && typeof error === "object" && "code" in error ? String(error.code) : undefined });
     try { await storage.delete(uploaded.key); } catch { console.error("Media cleanup failed"); }
     return Response.json({ error: "Could not save image metadata." }, { status: 503 });
   }

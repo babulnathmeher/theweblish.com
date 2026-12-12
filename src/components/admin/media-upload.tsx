@@ -91,6 +91,7 @@ export function MediaUpload() {
     let uploaded = 0;
     let failed = 0;
     let done = 0;
+    const failureMessages: string[] = [];
 
     async function worker() {
       while (cursor < batch.length) {
@@ -107,7 +108,9 @@ export function MediaUpload() {
           updateItem(item.id, { status: "uploaded" });
         } catch (error) {
           failed++;
-          updateItem(item.id, { status: "error", error: error instanceof Error ? error.message : "Upload failed. Please try again." });
+          const message = error instanceof Error ? error.message : "Upload failed. Please try again.";
+          failureMessages.push(message);
+          updateItem(item.id, { status: "error", error: message });
         } finally {
           setProgress({ done: ++done, total: batch.length });
         }
@@ -117,7 +120,10 @@ export function MediaUpload() {
     try {
       await Promise.all(Array.from({ length: Math.min(3, batch.length) }, () => worker()));
       if (uploaded) router.refresh();
-      if (failed) toast(`${uploaded} image${uploaded === 1 ? "" : "s"} uploaded; ${failed} failed. You can retry the failed images.`, "error");
+      if (failed) {
+        const reason = [...new Set(failureMessages)].slice(0, 2).join(" ");
+        toast(`${uploaded} image${uploaded === 1 ? "" : "s"} uploaded; ${failed} failed.${reason ? ` ${reason}` : " You can retry the failed images."}`, "error");
+      }
       else toast(`${uploaded} image${uploaded === 1 ? "" : "s"} uploaded to the media library.`);
     } finally {
       setBusy(false);
