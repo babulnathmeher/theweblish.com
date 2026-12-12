@@ -54,6 +54,7 @@ try {
   assert.equal(project.status, "DRAFT");
   assert.equal(project.coverMediaId, fields.coverMediaId || null);
   assert.ok(!(await (await fetch(`${base}/our-clients/`)).text()).includes(fields.title));
+  assert.equal((await fetch(`${base}/portfolio/${slug}/`)).status, 404);
 
   const editPath = `/admin/portfolio/${projectId}/edit/`;
   assert.equal((await fetch(base + editPath, { redirect: "manual" })).status, 307);
@@ -66,10 +67,15 @@ try {
   assert.equal((await prisma.portfolioProject.findUniqueOrThrow({ where: { id: projectId } })).status, "PUBLISHED");
   const publicHtml = await (await fetch(`${base}/our-clients/`)).text();
   assert.ok(publicHtml.includes(fields.title));
+  assert.ok(publicHtml.includes(`/portfolio/${slug}/`));
   assert.ok(publicHtml.includes("noindex"));
+  const detail = await fetch(`${base}/portfolio/${slug}/`);
+  assert.equal(detail.status, 200);
+  assert.ok((await detail.text()).includes(fields.challenge));
   await postForm(editPath, editAction, { ...fields, id: projectId, intent: "unpublish" }, cookie);
   assert.equal((await prisma.portfolioProject.findUniqueOrThrow({ where: { id: projectId } })).status, "DRAFT");
   assert.ok(!(await (await fetch(`${base}/our-clients/`)).text()).includes(fields.title));
+  assert.equal((await fetch(`${base}/portfolio/${slug}/`)).status, 404);
   console.log("Portfolio HTTP smoke passed: admin creation, anonymous denial, draft privacy, publication, and unpublishing.");
 } finally {
   if (projectId) await prisma.portfolioProject.deleteMany({ where: { id: projectId } });

@@ -37,9 +37,11 @@ export async function updatePortfolioProject(_previous: PortfolioActionState, fo
   const id = String(formData.get("id") || "");
   const intent = String(formData.get("intent") || "save");
   if (!id || id.length > 64 || !["save", "publish", "unpublish"].includes(intent)) return { fields: {}, message: "Invalid case-study action." };
+  let slug = "";
   try {
     const existing = await prisma.portfolioProject.findUnique({ where: { id }, select: { slug: true, status: true, publishedAt: true } });
     if (!existing) return { fields: {}, message: "Case study not found." };
+    slug = existing.slug;
     const mustReview = intent === "publish" || (intent === "save" && existing.status === "PUBLISHED");
     const validated = validatePortfolioInput(formData, mustReview ? "publish" : intent === "unpublish" ? "unpublish" : "save", existing.slug);
     if (!validated.success) return { fields: validated.fields, message: "" };
@@ -58,6 +60,7 @@ export async function updatePortfolioProject(_previous: PortfolioActionState, fo
   revalidatePath(`/admin/portfolio/${id}/edit/`);
   revalidatePath(`/admin/portfolio/${id}/preview/`);
   revalidatePath("/our-clients/");
+  revalidatePath(`/portfolio/${slug}/`);
   redirect(`/admin/portfolio/${id}/edit/?result=${intent}`);
 }
 
@@ -66,8 +69,9 @@ export async function deletePortfolioProject(formData: FormData) {
   if (formData.get("confirm") !== "DELETE") throw new Error("Deletion confirmation required.");
   const id = String(formData.get("id") || "");
   if (!id || id.length > 64) throw new Error("Invalid case study.");
-  await prisma.portfolioProject.delete({ where: { id } });
+  const project = await prisma.portfolioProject.delete({ where: { id }, select: { slug: true } });
   revalidatePath("/admin/portfolio/");
   revalidatePath("/our-clients/");
+  revalidatePath(`/portfolio/${project.slug}/`);
   redirect("/admin/portfolio/");
 }

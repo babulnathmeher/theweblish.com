@@ -1,7 +1,7 @@
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export const publicPageSlugs = [
-  "about-us", "our-clients", "customer-satisfaction", "digital-solution", "contact", "support", "blog",
+  "about-us", "our-clients", "portfolio", "customer-satisfaction", "digital-solution", "contact", "support", "blog",
   "web-design-company-in-bhubaneswar", "landing-page-design", "logo-design",
   "web-development-company-in-bhubaneswar", "wordpress-development-company-in-bhubaneswar",
   "seo-company-in-bhubaneswar", "marketing-company-in-bhubaneswar", "facebook-marketing",

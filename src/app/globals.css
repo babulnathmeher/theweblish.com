@@ -838,12 +838,56 @@ html.footer-static .site-footer { position: relative; bottom: auto; }
 .published-project-client { margin: 0 0 1.5rem; color: #666; font-weight: 700; }
 .published-project-summary { max-width: 62ch; font-size: 1.05rem; line-height: 1.7; }
 .published-project-services { color: #555; font-size: .88rem; }
-.published-project-copy details { margin-top: 1.6rem; border-top: 1px solid #ddd; }
-.published-project-copy summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0; cursor: pointer; font-weight: 800; list-style: none; }
-.published-project-copy summary::-webkit-details-marker { display: none; }
-.published-project-copy summary:focus-visible { outline: 3px solid #b49000; outline-offset: 3px; }
-.published-project-story { display: grid; gap: 1rem; padding: .5rem 0 1.4rem; }
-.published-project-story h4 { margin: 0 0 .7rem; font-family: var(--font-display); font-size: 1.1rem; }
-.published-project-story p,.published-project-story li { color: #4d4d4d; line-height: 1.7; }
-.published-project-link { display: inline-block; margin-top: 1rem; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.published-project-link { display: inline-flex; align-items: center; gap: .7rem; margin-top: 1.2rem; padding-bottom: .25rem; border-bottom: 1px solid currentColor; font-weight: 850; }
+.published-project-link span { transition: transform .2s ease; }
+.published-project-link:hover span { transform: translate(3px,-3px); }
 @media(max-width:800px) { .published-project { grid-template-columns: 1fr; }.published-project-image { min-height: 240px; max-height: 440px; } }
+
+.portfolio-detail-page { background: #f7f5ef; }
+.portfolio-detail-hero { padding: clamp(7rem,12vw,10rem) 0 clamp(3rem,7vw,6rem); background: #171717; color: #fff; }
+.portfolio-detail-back { display: inline-flex; margin-bottom: clamp(3rem,7vw,6rem); color: #c9c9c9; font-size: .78rem; font-weight: 800; letter-spacing: .03em; }
+.portfolio-detail-back:hover { color: #ffda30; }
+.portfolio-detail-hero-grid { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(260px,.65fr); align-items: end; gap: clamp(2rem,7vw,7rem); }
+.portfolio-detail-heading h1 { max-width: 920px; margin: .8rem 0 0; font-family: var(--font-display); font-size: clamp(3.2rem,8vw,7.6rem); font-weight: 850; letter-spacing: -.075em; line-height: .9; }
+.portfolio-detail-intro { padding-left: 1.5rem; border-left: 1px solid #484848; }
+.portfolio-detail-intro > p { margin: 0 0 2rem; color: #d7d7d7; font-size: clamp(1rem,1.5vw,1.2rem); line-height: 1.7; }
+.portfolio-detail-intro > span { color: #a8a8a8; font-size: .76rem; }
+.portfolio-detail-intro strong { display: block; margin-top: .35rem; color: #fff; font-size: .95rem; }
+.portfolio-detail-cover { margin-top: clamp(2rem,5vw,5rem); }
+.portfolio-detail-cover img { display: block; width: 100%; max-height: 780px; border-radius: 4px; object-fit: cover; }
+.portfolio-detail-cover figcaption { padding-top: .65rem; color: #777; font-size: .68rem; text-align: right; }
+.portfolio-detail-body { display: grid; grid-template-columns: minmax(220px,.36fr) minmax(0,1fr); align-items: start; gap: clamp(3rem,9vw,9rem); padding-top: clamp(4rem,9vw,8rem); padding-bottom: clamp(5rem,10vw,9rem); }
+.portfolio-detail-facts { position: sticky; top: 7rem; padding: 1.5rem 0; border-top: 1px solid #bdbab1; border-bottom: 1px solid #bdbab1; }
+.portfolio-detail-facts dl { display: grid; gap: 1.1rem; margin: 1.5rem 0; }
+.portfolio-detail-facts dl div { display: grid; gap: .25rem; }
+.portfolio-detail-facts dt { color: #777; font-size: .65rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+.portfolio-detail-facts dd { margin: 0; font-size: .88rem; line-height: 1.5; }
+.portfolio-detail-facts > a { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid #d3d0c8; font-size: .78rem; font-weight: 850; }
+.portfolio-detail-story { display: grid; gap: clamp(3rem,8vw,7rem); }
+.portfolio-detail-story article { display: grid; grid-template-columns: minmax(170px,.4fr) minmax(0,1fr); gap: clamp(1.5rem,5vw,5rem); padding-top: 1.4rem; border-top: 1px solid #bdbab1; }
+.portfolio-detail-story header span { color: #8a8a84; font-size: .68rem; font-weight: 900; letter-spacing: .12em; }
+.portfolio-detail-story h2 { margin: .55rem 0 0; font-family: var(--font-display); font-size: clamp(1.8rem,3.5vw,3rem); letter-spacing: -.045em; line-height: 1; }
+.portfolio-detail-prose { max-width: 700px; }
+.portfolio-detail-prose :is(p,li) { color: #3f3f3b; font-size: clamp(1rem,1.3vw,1.12rem); line-height: 1.85; }
+.portfolio-detail-prose p:first-child { margin-top: 0; }
+.portfolio-detail-prose :is(ul,ol) { padding-left: 1.25rem; }
+.portfolio-detail-prose a { text-decoration: underline; text-underline-offset: 3px; }
+.portfolio-detail-next { padding-top: clamp(4rem,8vw,7rem); padding-bottom: clamp(4rem,8vw,7rem); border-top: 1px solid #bdbab1; }
+.portfolio-detail-next h2 { max-width: 850px; margin: 1rem 0 2rem; font-family: var(--font-display); font-size: clamp(2.4rem,6vw,5.5rem); letter-spacing: -.065em; line-height: .98; }
+.portfolio-detail-next h2 em { color: #716b55; font-style: normal; }
+.portfolio-detail-next > a { display: inline-flex; gap: .8rem; padding-bottom: .3rem; border-bottom: 1px solid; font-weight: 850; }
+.portfolio-not-found { min-height: 70vh; padding: clamp(8rem,14vw,12rem) 0 6rem; background: #f7f5ef; }
+.portfolio-not-found h1 { max-width: 800px; margin: 1rem 0; font-family: var(--font-display); font-size: clamp(3rem,7vw,6rem); letter-spacing: -.065em; line-height: .95; }
+.portfolio-not-found p:not(.editorial-kicker) { max-width: 560px; margin-bottom: 2rem; color: #555; font-size: 1.05rem; line-height: 1.7; }
+@media(max-width:850px) {
+  .portfolio-detail-hero-grid,.portfolio-detail-body { grid-template-columns: 1fr; }
+  .portfolio-detail-intro { max-width: 620px; }
+  .portfolio-detail-facts { position: static; }
+}
+@media(max-width:600px) {
+  .portfolio-detail-heading h1 { font-size: clamp(2.8rem,16vw,4.6rem); }
+  .portfolio-detail-story article { grid-template-columns: 1fr; gap: 1.3rem; }
+  .portfolio-detail-cover { padding-inline: 0; }
+  .portfolio-detail-cover img { border-radius: 0; }
+  .portfolio-detail-cover figcaption { padding-inline: 1rem; }
+}
