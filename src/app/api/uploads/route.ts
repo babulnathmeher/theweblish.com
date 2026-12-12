@@ -51,10 +51,15 @@ export async function POST(request: Request) {
   let uploaded: { key: string; url: string };
   try { uploaded = await storage.put(bytes, validated.mimeType, validated.extension); }
   catch (error) {
+    const metadata = error && typeof error === "object" && "$metadata" in error && error.$metadata && typeof error.$metadata === "object"
+      ? error.$metadata
+      : null;
     const detail = error && typeof error === "object" ? {
       name: "name" in error ? String(error.name) : "UnknownError",
-      status: "$metadata" in error && error.$metadata && typeof error.$metadata === "object" && "httpStatusCode" in error.$metadata ? error.$metadata.httpStatusCode : undefined,
-    } : { name: "UnknownError", status: undefined };
+      message: "message" in error ? String(error.message).slice(0, 300) : undefined,
+      status: metadata && "httpStatusCode" in metadata ? metadata.httpStatusCode : undefined,
+      requestId: metadata && "requestId" in metadata ? metadata.requestId : undefined,
+    } : { name: "UnknownError", message: undefined, status: undefined, requestId: undefined };
     console.error("Media object upload failed", detail);
     const message = detail.status === 401 || detail.status === 403
       ? "Media storage rejected the configured credentials."
