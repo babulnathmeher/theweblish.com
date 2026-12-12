@@ -7,6 +7,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { CtaBand } from "@/components/site/site-ui";
 import { publishedPortfolioWhere } from "@/features/portfolio/visibility";
+import { portfolioPointMarkdown } from "@/features/portfolio/presentation";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -76,7 +77,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
       <div className="portfolio-detail-story">
         {chapters.map((chapter) => <article key={chapter.number}>
           <header><span>{chapter.number}</span><h2>{chapter.label}</h2></header>
-          <div className="portfolio-detail-prose"><Markdown skipHtml remarkPlugins={[remarkGfm]}>{chapter.content}</Markdown></div>
+          <div className="portfolio-detail-prose"><Markdown skipHtml remarkPlugins={[remarkGfm]}>{portfolioPointMarkdown(chapter.content)}</Markdown></div>
         </article>)}
       </div>
     </section>
