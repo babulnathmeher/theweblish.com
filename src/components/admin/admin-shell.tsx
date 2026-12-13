@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { AdminConnectivityIndicator } from "@/components/admin/admin-connectivity-indicator";
 import { SignOutButton } from "@/components/admin/sign-out-button";
 
-type IconName = "dashboard" | "services" | "leads" | "tickets" | "blog" | "portfolio" | "media" | "landing" | "contact" | "settings" | "profile" | "external" | "team";
+type IconName = "dashboard" | "services" | "leads" | "tickets" | "blog" | "portfolio" | "media" | "landing" | "contact" | "feedback" | "settings" | "profile" | "external" | "team";
 
 const iconPaths: Record<IconName, string> = {
   dashboard: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -18,6 +18,7 @@ const iconPaths: Record<IconName, string> = {
   media: "M4 4h16v16H4z M7 16l4-4 3 3 2-2 2 3 M8 8h.01",
   landing: "M3 5h18v14H3z M3 9h18 M7 14h5 M16 14h2",
   contact: "M3 5h18v14H3z M3 6l9 7 9-7",
+  feedback: "M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2-4.5-4.4 6.2-.9z",
   settings: "M12 3v2 M12 19v2 M3 12h2 M19 12h2 M5.6 5.6 1.4 1.4 M17 17l1.4 1.4 M18.4 5.6 17 7 M7 17l-1.4 1.4 M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
   profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2z",
   team: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
@@ -41,6 +42,7 @@ const groups: { label: string; links: { label: string; href: string; icon: IconN
     { label: "Media", href: "/admin/media/", icon: "media" },
     { label: "Landing pages", href: "/admin/landing-pages/", icon: "landing" },
     { label: "Contact", href: "/admin/contacts/", icon: "contact" },
+    { label: "Feedback", href: "/admin/feedback/", icon: "feedback" },
   ] },
   { label: "Account", links: [
     { label: "Team access", href: "/admin/team/", icon: "team" },

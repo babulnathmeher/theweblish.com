@@ -31,6 +31,12 @@ enum ContactStatus {
   REPLIED
   ARCHIVED
 }
+enum FeedbackStatus {
+  NEW
+  REVIEWED
+  APPROVED
+  ARCHIVED
+}
 enum ContactActivityType {
   NOTE
   STATUS_CHANGE
@@ -267,6 +273,32 @@ model ContactMessage {
   updatedAt   DateTime      @updatedAt
   @@index([status, createdAt])
   @@index([email])
+}
+
+model CustomerFeedback {
+  id                  String         @id @default(cuid())
+  name                String         @db.VarChar(191)
+  email               String         @db.VarChar(191)
+  company             String?        @db.VarChar(191)
+  projectType         String?        @db.VarChar(191)
+  overallRating       Int
+  communicationRating Int
+  qualityRating       Int
+  timelinessRating    Int
+  recommend           String         @db.VarChar(20)
+  feedback            String         @db.Text
+  improvement         String?        @db.Text
+  permissionToPublish Boolean        @default(false)
+  consentAt           DateTime
+  sourcePage          String         @db.VarChar(2048)
+  status              FeedbackStatus @default(NEW)
+  internalNote        String?        @db.Text
+  reviewedAt          DateTime?
+  createdAt           DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+  @@index([status, createdAt])
+  @@index([email])
+  @@index([overallRating])
 }
 
 model ContactActivity {

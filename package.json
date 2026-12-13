@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/enquiry.test.ts tests/blog.test.ts tests/contact.test.ts tests/media.test.ts tests/ticket.test.ts tests/services.test.ts tests/portfolio.test.ts",
+    "test": "tsx --test tests/enquiry.test.ts tests/blog.test.ts tests/contact.test.ts tests/media.test.ts tests/ticket.test.ts tests/services.test.ts tests/portfolio.test.ts tests/feedback.test.ts",
     "test:db": "tsx --test tests/enquiry-db.test.ts tests/blog-db.test.ts tests/portfolio-db.test.ts tests/media-db.test.ts",
     "test:http": "tsx tests/http-smoke.ts",
     "test:http:portfolio": "tsx tests/portfolio-http-smoke.ts",
