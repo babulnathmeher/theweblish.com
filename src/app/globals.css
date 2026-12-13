@@ -870,7 +870,9 @@ html.footer-static .site-footer { position: relative; bottom: auto; }
 .portfolio-detail-prose { max-width: 700px; }
 .portfolio-detail-prose :is(p,li) { color: #3f3f3b; font-size: clamp(1rem,1.3vw,1.12rem); line-height: 1.85; }
 .portfolio-detail-prose p:first-child { margin-top: 0; }
-.portfolio-detail-prose :is(ul,ol) { padding-left: 1.25rem; }
+.portfolio-detail-prose :is(ul,ol) { padding-left: 1.45rem; list-style-position: outside; }
+.portfolio-detail-prose ul { list-style-type: disc; }
+.portfolio-detail-prose ol { list-style-type: decimal; }
 .portfolio-detail-prose li { padding-left: .45rem; }
 .portfolio-detail-prose li + li { margin-top: .9rem; }
 .portfolio-detail-prose li::marker { color: #9b7d00; font-weight: 900; }
