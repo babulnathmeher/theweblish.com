@@ -11,6 +11,7 @@ const portfolioInputSchema = z.object({
   clientName: z.string().trim().max(191, "Client name is too long."),
   industry: optionalText(100),
   services: optionalText(255),
+  technologies: optionalText(4000),
   projectUrl: z.string().trim().max(2048, "Project URL is too long.").refine((value) => {
     if (!value) return true;
     try { return new URL(value).protocol === "https:"; } catch { return false; }
@@ -29,7 +30,7 @@ export type PortfolioActionState = { fields: Record<string, string>; message: st
 export const emptyPortfolioState: PortfolioActionState = { fields: {}, message: "" };
 
 export function validatePortfolioInput(formData: FormData, intent: "save" | "publish" | "unpublish" = "save", existingSlug?: string) {
-  const names = ["title", "slug", "clientName", "industry", "services", "projectUrl", "summary", "challenge", "approach", "outcome", "coverMediaId", "seoTitle", "seoDescription"];
+  const names = ["title", "slug", "clientName", "industry", "services", "technologies", "projectUrl", "summary", "challenge", "approach", "outcome", "coverMediaId", "seoTitle", "seoDescription"];
   const value = Object.fromEntries(names.map((name) => [name, String(formData.get(name) ?? "")]));
   value.slug = slugFromTitle(value.slug || value.title);
   const result = portfolioInputSchema.safeParse({ ...value, indexable: formData.get("indexable") === "on" });

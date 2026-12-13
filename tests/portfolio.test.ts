@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { validatePortfolioInput } from "../src/features/portfolio/validation";
 import { publishedPortfolioWhere } from "../src/features/portfolio/visibility";
-import { portfolioPointMarkdown } from "../src/features/portfolio/presentation";
+import { portfolioPointMarkdown, portfolioTechnologyList } from "../src/features/portfolio/presentation";
 
 function fields(overrides: Record<string, string> = {}) {
   const form = new FormData();
@@ -44,4 +44,9 @@ test("portfolio story content renders as clear points", () => {
   assert.equal(portfolioPointMarkdown("First improvement. Second improvement."), "- First improvement.\n- Second improvement.");
   assert.equal(portfolioPointMarkdown("Research\nDesign\nDelivery"), "- Research\n- Design\n- Delivery");
   assert.equal(portfolioPointMarkdown("- Existing point\n- Another point"), "- Existing point\n- Another point");
+});
+
+test("portfolio technologies accept lines and comma-separated values", () => {
+  assert.deepEqual(portfolioTechnologyList("Next.js\nTypeScript, Cloudflare R2\nNext.js"), ["Next.js", "TypeScript", "Cloudflare R2"]);
+  assert.deepEqual(portfolioTechnologyList(null), []);
 });

@@ -10,6 +10,7 @@ import { emptyPortfolioState, type PortfolioActionState } from "@/features/portf
 type MediaOption = { id: string; fileName: string; url: string; altText: string | null };
 export type PortfolioEditorValues = {
   id: string; title: string; slug: string; clientName: string; industry: string | null; services: string | null;
+  technologies: string | null;
   projectUrl: string | null; summary: string; challenge: string; approach: string; outcome: string | null;
   coverMediaId: string | null; seoTitle: string | null; seoDescription: string | null;
   status: "DRAFT" | "PUBLISHED"; publishedAt: string | null;
@@ -41,6 +42,7 @@ export function PortfolioEditor({ action, project, media, storageConfigured, ini
           <label>Client name<input name="clientName" defaultValue={project?.clientName || ""} maxLength={191} placeholder="Verified client or approved public name" {...field("clientName")} />{error("clientName")}</label>
           <label>Industry<input name="industry" defaultValue={project?.industry || ""} maxLength={100} placeholder="e.g. Education" {...field("industry")} />{error("industry")}</label>
           <label>Services delivered<input name="services" defaultValue={project?.services || ""} maxLength={255} placeholder="e.g. Strategy, design, development" {...field("services")} />{error("services")}</label>
+          <label className="is-wide">Technologies used <small>(optional)</small><textarea name="technologies" defaultValue={project?.technologies || ""} maxLength={4000} rows={3} placeholder={"Next.js\nTypeScript\nCloudflare R2"} {...field("technologies")} />{error("technologies")}<small>Add one technology per line, or separate them with commas.</small></label>
           <label className="is-wide">Project website<input name="projectUrl" type="url" defaultValue={project?.projectUrl || ""} maxLength={2048} placeholder="https://example.com/" {...field("projectUrl")} />{error("projectUrl")}</label>
           <label className="is-wide">Short summary<textarea name="summary" defaultValue={project?.summary || ""} maxLength={2000} rows={4} placeholder="What the project was and who it served" {...field("summary")} />{error("summary")}</label>
         </div>
@@ -59,7 +61,7 @@ export function PortfolioEditor({ action, project, media, storageConfigured, ini
         {project && <Link href={`/admin/portfolio/${project.id}/preview/`} target="_blank" rel="noopener noreferrer">Preview saved case study ↗</Link>}
         {project && <label className="admin-portfolio-approval"><input type="checkbox" name="publicationApproved" /><span>I confirm the client name, project details, and selected image are approved for publication.</span></label>}
         {error("publicationApproved")}
-        <p>Published case studies can appear on the existing Our Clients page. They remain out of search indexing while the public route and content are reviewed.</p>
+        <p>Published case studies appear on Our Clients and have a dedicated portfolio page. Search indexing follows the setting saved with this project.</p>
       </div></section>
       <BlogCoverPicker kind="project" initialMedia={media} initialId={project?.coverMediaId || ""} storageConfigured={storageConfigured} invalid={invalid("coverMediaId")} />
       <div className="admin-service-actions">{state.message && <p className="admin-service-action-message" role="alert">{state.message}</p>}

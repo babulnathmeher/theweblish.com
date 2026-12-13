@@ -10,3 +10,8 @@ export function portfolioPointMarkdown(value: string) {
     : content.split(/(?<=[.!?])\s+(?=[A-Z0-9])/).map((point) => point.trim()).filter(Boolean);
   return points.map((point) => `- ${point.replace(listMarker, "")}`).join("\n");
 }
+
+export function portfolioTechnologyList(value: string | null | undefined) {
+  if (!value) return [];
+  return [...new Set(value.split(/[\n,]/).map((item) => item.trim()).filter(Boolean))];
+}

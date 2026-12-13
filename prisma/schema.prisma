@@ -179,6 +179,7 @@ model PortfolioProject {
   clientName     String          @db.VarChar(191)
   industry       String?         @db.VarChar(100)
   services       String?         @db.VarChar(255)
+  technologies   String?         @db.Text
   projectUrl     String?         @db.VarChar(2048)
   summary        String          @db.Text
   challenge      String          @db.LongText

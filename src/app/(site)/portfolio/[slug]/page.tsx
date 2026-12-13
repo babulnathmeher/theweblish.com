@@ -7,7 +7,7 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { CtaBand } from "@/components/site/site-ui";
 import { publishedPortfolioWhere } from "@/features/portfolio/visibility";
-import { portfolioPointMarkdown } from "@/features/portfolio/presentation";
+import { portfolioPointMarkdown, portfolioTechnologyList } from "@/features/portfolio/presentation";
 import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -38,6 +38,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) notFound();
+  const technologies = portfolioTechnologyList(project.technologies);
 
   const chapters = [
     { number: "01", label: "The challenge", content: project.challenge },
@@ -71,6 +72,7 @@ export default async function PortfolioProjectPage({ params }: Props) {
           <div><dt>Client</dt><dd>{project.clientName}</dd></div>
           {project.industry && <div><dt>Industry</dt><dd>{project.industry}</dd></div>}
           {project.services && <div><dt>Services</dt><dd>{project.services}</dd></div>}
+          {technologies.length > 0 && <div><dt>Technologies</dt><dd><span className="portfolio-technology-list">{technologies.map((technology) => <span key={technology}>{technology}</span>)}</span></dd></div>}
         </dl>
         {project.projectUrl && <a href={project.projectUrl} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span></a>}
       </aside>
