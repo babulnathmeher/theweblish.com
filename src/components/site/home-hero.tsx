@@ -12,15 +12,13 @@ export function HomeHero() {
       </div>
 
       <div className="home-hero-stage">
-        <div className="home-hero-art" aria-hidden="true">
-          <div className="home-art-chrome"><span className="home-art-dots"><i /><i /><i /></span><span>Selected website visual</span></div>
-          <div className="home-art-screen">
-            <span className="home-art-orbit home-art-orbit-one" /><span className="home-art-orbit home-art-orbit-two" />
-            <span className="home-art-screen-top"><strong>GIET</strong><span>Education / Admissions</span></span>
-            <strong className="home-art-title">Shape the future<br />you imagine.</strong>
-            <span className="home-art-screen-bottom"><span>Explore admissions</span><span>↗</span></span>
-          </div>
-          <div className="home-art-caption"><span>Website design visual</span><strong>GIET</strong></div>
+        <div className="home-hero-video-frame">
+          <div className="home-hero-video-label"><span>Showreel</span><span>Digital experiences / The Weblish</span></div>
+          <video className="home-hero-video" autoPlay muted loop playsInline preload="metadata" aria-label="The Weblish digital work showreel">
+            <source src="/video/homepage.mp4" type="video/mp4" />
+            Your browser does not support HTML video.
+          </video>
+          <div className="home-hero-video-caption"><span>Ideas shaped into useful digital work</span><strong aria-hidden="true">▶</strong></div>
         </div>
       </div>
     </div>
