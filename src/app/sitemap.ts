@@ -10,7 +10,12 @@ import { publishedPortfolioWhere } from "@/features/portfolio/visibility";
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await prisma.blogPost.findMany({ where: publishedFilter(), select: { slug: true, updatedAt: true }, orderBy: { publishedAt: "desc" } });
+  let posts: { slug: string; updatedAt: Date }[] = [];
+  try {
+    posts = await prisma.blogPost.findMany({ where: publishedFilter(), select: { slug: true, updatedAt: true }, orderBy: { publishedAt: "desc" } });
+  } catch {
+    // Keep the sitemap endpoint available when the content database is offline.
+  }
   let services: { slug: string; updatedAt: Date }[] = [];
   let projects: { slug: string; updatedAt: Date }[] = [];
   if (serviceCmsEnabled()) {
@@ -25,7 +30,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     // Older sites can still build their sitemap when the portfolio table is unavailable.
   }
-  if (!posts.length && !services.length && !projects.length) return [];
   const origin = siteUrl.replace(/\/$/, "");
   return [
     ...(posts.length ? [{ url: `${origin}/blog/`, changeFrequency: "weekly" as const }] : []),

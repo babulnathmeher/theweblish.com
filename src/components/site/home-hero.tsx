@@ -15,7 +15,7 @@ export function HomeHero() {
         <div className="home-hero-video-frame">
           <div className="home-hero-video-label"><span>Showreel</span><span>Digital experiences / The Weblish</span></div>
           <video className="home-hero-video" autoPlay muted loop playsInline preload="metadata" aria-label="The Weblish digital work showreel">
-            <source src="/video/homepage.mp4" type="video/mp4" />
+            <source src="/video/intro_video.mp4" type="video/mp4" />
             Your browser does not support HTML video.
           </video>
           <div className="home-hero-video-caption"><span>Ideas shaped into useful digital work</span><strong aria-hidden="true">▶</strong></div>

@@ -1,7 +1,7 @@
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://theweblish.com";
 
 export const publicPageSlugs = [
-  "about-us", "our-clients", "portfolio", "customer-satisfaction", "digital-solution", "apps", "contact", "support", "blog",
+  "about-us", "our-clients", "portfolio", "customer-satisfaction", "digital-solution", "apps", "contact", "support", "blog", "terms",
   "web-design-company-in-bhubaneswar", "landing-page-design", "logo-design",
   "web-development-company-in-bhubaneswar", "wordpress-development-company-in-bhubaneswar",
   "seo-company-in-bhubaneswar", "marketing-company-in-bhubaneswar", "facebook-marketing",

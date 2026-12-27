@@ -1,0 +1,23 @@
+# The Weblish
+
+The Weblish (Weblish Technologies Pvt. Ltd.) is a digital agency providing website development, design, and digital marketing services. This file describes public website content; service terms and project claims should be confirmed directly with the company.
+
+## Key pages
+
+- [Home](https://theweblish.com/): Agency overview.
+- [About](https://theweblish.com/about-us/): Company information.
+- [Digital solutions](https://theweblish.com/digital-solution/): Services overview.
+- [Website development](https://theweblish.com/website-development/): Website enquiries.
+- [Our clients](https://theweblish.com/our-clients/): Work and client information.
+- [Apps](https://theweblish.com/apps/): Upcoming TW SocialDesk apps.
+- [Blog](https://theweblish.com/blog/): Published articles.
+- [Contact](https://theweblish.com/contact/): General enquiries.
+- [Terms](https://theweblish.com/terms/): Terms publication status; no agreement text is published yet.
+
+## Agent access
+
+- [Sitemap](https://theweblish.com/sitemap.xml)
+- [MCP Server Card](https://theweblish.com/.well-known/mcp/server-card.json)
+- Request `Accept: text/markdown` on the homepage for a Markdown summary.
+
+Public phone: +91 76810 52077. No form submission is required to read these pages.
