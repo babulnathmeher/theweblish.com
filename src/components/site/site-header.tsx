@@ -15,6 +15,7 @@ export function SiteHeader() {
     { label: "Our work", href: "#work" },
     { label: "Our approach", href: "#approach" },
     { label: "FAQs", href: "#faq" },
+    { label: "Apps", href: "/apps/" },
   ] : primaryNavigation;
   useEffect(() => {
     function escape(event: KeyboardEvent) { if (event.key === "Escape") setOpen(false); }

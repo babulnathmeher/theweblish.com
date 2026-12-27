@@ -1,6 +1,7 @@
 export const primaryNavigation = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/digital-solution/" },
+  { label: "Apps", href: "/apps/" },
   { label: "Our work", href: "/our-clients/" },
   { label: "About", href: "/about-us/" },
   { label: "Blog", href: "/blog/" },

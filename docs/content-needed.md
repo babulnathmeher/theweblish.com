@@ -18,6 +18,7 @@ The owner subsequently supplied the original logo URL (`https://theweblish.in/im
 | Genuine feedback | Customer Satisfaction, trust sections | Original quote, attribution, project context, date if relevant, and publication approval. |
 | Website package terms | Website-development landing page | Approved inclusions, exclusions, revisions, content responsibilities, hosting/maintenance terms, pricing if public, and realistic timeline rules. |
 | TW Automate description | Home, future dedicated content | Approved positioning, actual capabilities, availability, proof, and CTA destination. |
+| TW SocialDesk product material | Apps listing | The supplied `public/images/tw-logo.png` now appears on the page. Approved product description, app screenshots, supported platforms, availability details, and destination URL are still needed. The Coming Soon card links to Contact for updates. |
 | Agency facts | About, home, footer | Approved business description, location/contact channels, team history, process commitments, and any credentials. |
 | Experience and completed-project figures | Home hero | Verified agency start date or experience years, the completed-project count with counting criteria and as-of date, and approval to publish both figures. |
 | Service specifics | Individual service pages | Actual deliverables, prerequisites, examples, FAQs, and boundaries for each service. |
