@@ -1,10 +1,11 @@
-import { agentPages, businessName, businessPhone, legalName, publicOrigin } from "@/config/agent-content";
+import { agentPages, businessAddress, businessName, businessPhone, legalName, publicOrigin } from "@/config/agent-content";
 
 export const agentPublicData = {
   name: businessName,
   legalName,
   url: publicOrigin,
   telephone: businessPhone,
+  address: businessAddress,
   services: ["Website development", "Web design", "Digital marketing"],
   pages: agentPages.map((page) => ({ title: page.title, url: `${publicOrigin}${page.path}`, description: page.description })),
 };

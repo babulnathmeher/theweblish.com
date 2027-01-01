@@ -3,6 +3,7 @@
 Implemented for `https://theweblish.com`:
 
 - Homepage JSON-LD graph: `Organization`, `WebSite`, `WebPage`, and a service `ItemList`. The business phone is exposed as a `ContactPoint` and a footer `tel:` link. `sameAs` includes the LinkedIn company profile that identifies `theweblish.com` and a directory listing with the same site and phone.
+- The Organization `PostalAddress` uses Azad Nagar, Sundarpada, Bhubaneswar, Odisha 751002, India. The street and postcode are published by The Weblish at `https://theweblish.in/`; the city, region, and postcode match its LinkedIn company profile. Confirm this operating address with the business before treating it as a registered-office address.
 - `/.well-known/mcp/server-card.json`: draft SEP-1649 discovery card for the read-only `/mcp/` JSON-RPC endpoint. The endpoint supports `initialize`, `ping`, `tools/list`, and `tools/call` for `get_site_info`. It does not accept enquiries or expose private records.
 - WebMCP: the public site layout registers `get_the_weblish_site_info` on browsers exposing `document.modelContext` or the earlier `navigator.modelContext` API. It returns fixed public site information and performs no mutation.
 - `/llms.txt`: key public pages and contact summary.

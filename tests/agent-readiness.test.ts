@@ -28,6 +28,13 @@ test("MCP initializes, lists and executes its public tool", async () => {
   assert.equal(listed.result.tools[0].name, "get_site_info");
   const executed = await (await call(3, "tools/call", { name: "get_site_info", arguments: {} })).json();
   assert.equal(executed.result.structuredContent.url, "https://theweblish.com");
+  assert.deepEqual(executed.result.structuredContent.address, {
+    streetAddress: "Azad Nagar, Sundarpada",
+    addressLocality: "Bhubaneswar",
+    addressRegion: "Odisha",
+    postalCode: "751002",
+    addressCountry: "IN",
+  });
   assert.ok(executed.result.structuredContent.pages.some((page: { title: string }) => page.title === "Contact"));
 });
 

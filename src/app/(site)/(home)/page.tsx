@@ -5,7 +5,7 @@ import { ServiceCards } from "@/components/site/service-cards";
 import { ProcessSteps } from "@/components/site/process-steps";
 import { PortfolioStatus } from "@/components/site/portfolio-status";
 import { HomeJournal } from "@/components/site/home-journal";
-import { businessName, businessPhone, legalName, publicOrigin, verifiedProfiles } from "@/config/agent-content";
+import { businessAddress, businessName, businessPhone, legalName, publicOrigin, verifiedProfiles } from "@/config/agent-content";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Digital agency for websites, design and marketing", description: "Explore The Weblish services and start a conversation about your next digital project.", alternates: { canonical: "/" }, robots: { index: false, follow: false } };
@@ -19,7 +19,7 @@ export default async function HomePage() {
         "@type": "Organization", "@id": `${publicOrigin}/#organization`, name: businessName,
         legalName, url: publicOrigin, logo: `${publicOrigin}/images/logo.png`,
         description: "Digital agency offering website development, design, and digital marketing services.",
-        telephone: businessPhone, sameAs: verifiedProfiles,
+        telephone: businessPhone, address: { "@type": "PostalAddress", ...businessAddress }, sameAs: verifiedProfiles,
         contactPoint: { "@type": "ContactPoint", telephone: businessPhone, contactType: "customer service", availableLanguage: "English" },
       },
       { "@type": "WebSite", "@id": `${publicOrigin}/#website`, name: businessName, url: `${publicOrigin}/`, publisher: { "@id": `${publicOrigin}/#organization` } },

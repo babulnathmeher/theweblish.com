@@ -1,6 +1,7 @@
 node_modules/
 .npm-cache/
 .next/
+next-env.d.ts
 .next.zip
 out/
 dist/

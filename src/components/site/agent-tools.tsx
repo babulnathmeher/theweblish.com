@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect } from "react";
-import { agentPages, businessName, businessPhone, publicOrigin } from "@/config/agent-content";
+import { agentPages, businessAddress, businessName, businessPhone, publicOrigin } from "@/config/agent-content";
 
 type BrowserTool = {
   name: string;
   description: string;
   inputSchema: { type: "object"; properties: Record<string, never>; additionalProperties: false };
-  execute: () => { name: string; url: string; telephone: string; pages: { title: string; url: string; description: string }[] };
+  execute: () => { name: string; url: string; telephone: string; address: typeof businessAddress; pages: { title: string; url: string; description: string }[] };
 };
 
 type ModelContext = {
@@ -32,6 +32,7 @@ export function AgentTools() {
         name: businessName,
         url: publicOrigin,
         telephone: businessPhone,
+        address: businessAddress,
         pages: agentPages.map((page) => ({ title: page.title, url: `${publicOrigin}${page.path}`, description: page.description })),
       }),
     })).then(() => {

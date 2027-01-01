@@ -2,6 +2,13 @@ export const publicOrigin = "https://theweblish.com";
 export const businessName = "The Weblish";
 export const legalName = "Weblish Technologies Pvt. Ltd.";
 export const businessPhone = "+917681052077";
+export const businessAddress = {
+  streetAddress: "Azad Nagar, Sundarpada",
+  addressLocality: "Bhubaneswar",
+  addressRegion: "Odisha",
+  postalCode: "751002",
+  addressCountry: "IN",
+} as const;
 export const verifiedProfiles = [
   "https://www.linkedin.com/company/the-weblish/",
   "https://www.computers1000.com/IN/Bhubaneswar/101939526068093/The-Weblish",
